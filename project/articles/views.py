@@ -35,7 +35,8 @@ def article_edit(request, pk):
         form = ArticleForm(instance=article)
     return render(request, 'articles/form.html', {'form': form, 'title': 'Редактировать статью'})
 
-# БОНУС: Простое API (выдача статей в формате JSON)
 def api_articles(request):
-    articles = list(Article.objects.values('id', 'title', 'content', 'author__username'))
-    return JsonResponse({'articles': articles})
+    # Получаем все статьи из базы и превращаем их в словари
+    articles = list(Article.objects.values('id', 'title', 'content', 'author__username', 'created_at'))
+    # Возвращаем JSON-ответ
+    return JsonResponse({'articles': articles}, json_dumps_params={'ensure_ascii': False})
